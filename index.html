@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zhuang² Trip Receipt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Kaushan+Script&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: {
+                DEFAULT: '#E7E0C9', // Receipt beige
+                light: '#F2ECD9',
+                dark: '#D1C8B0',
+              },
+              ink: {
+                DEFAULT: '#1F3A5F', // Vintage Blue
+                light: '#4A6FA5',
+                faded: 'rgba(31, 58, 95, 0.6)',
+              },
+              stamp: {
+                DEFAULT: '#C04E3E', // Red stamp color
+              }
+            },
+            fontFamily: {
+              typewriter: ['"Courier Prime"', 'monospace'],
+              script: ['"Kaushan Script"', 'cursive'],
+              condensed: ['"Oswald"', 'sans-serif'],
+            },
+            backgroundImage: {
+              'paper-texture': "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTdFMEM5Ii8+CjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')",
+            },
+            boxShadow: {
+              'receipt': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            },
+            animation: {
+              'receipt-entry': 'receiptSlide 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'stamp-pulse': 'stampPulse 0.3s ease-in-out',
+            },
+            keyframes: {
+              receiptSlide: {
+                '0%': { opacity: '0', transform: 'translateY(10px) scale(0.98)' },
+                '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+              },
+              stampPulse: {
+                '0%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.2) rotate(5deg)' },
+                '100%': { transform: 'scale(1)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #E7E0C9;
+        color: #1F3A5F;
+        font-family: "Courier Prime", monospace;
+      }
+      /* Hide scrollbar */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      /* Receipt Jagged Edge Effect */
+      .jagged-bottom {
+        position: relative;
+      }
+      .jagged-bottom::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background: linear-gradient(45deg, transparent 33.333%, #E7E0C9 33.333%, #E7E0C9 66.667%, transparent 66.667%), 
+                    linear-gradient(-45deg, transparent 33.333%, #E7E0C9 33.333%, #E7E0C9 66.667%, transparent 66.667%);
+        background-size: 20px 20px;
+        background-position: 0 0;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

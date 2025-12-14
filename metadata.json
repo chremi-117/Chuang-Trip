@@ -1,0 +1,7 @@
+{
+  "name": "Zhuang² Vintage Trip",
+  "description": "A vintage-styled, offline-capable travel itinerary app for London, York, Sheffield, Edinburgh, and Paris.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
